@@ -269,3 +269,5 @@ Thank you for using Personal Budget Tracker. Goodbye!
 ## 5. Conclusion
 
 The Personal Budget Tracker organizes income and expenses into categories and uses input validation to help prevent invalid entries. It calculates the user's total income, expenses, and net balance to determine the monthly financial status.
+
+
