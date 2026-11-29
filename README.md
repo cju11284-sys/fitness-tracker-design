@@ -178,7 +178,8 @@ END
 ```
 
 ## 3. Flowchart
-flowchart TD
+
+[Uploadflowchart TD
     Start([Start]) --> Init[Initialize all income and expense categories to 0]
     Init --> MainMenu{Display Main Menu}
     MainMenu -->|Choice 1| IncomeMenu{Select Income Category}
@@ -248,7 +249,8 @@ flowchart TD
     style CheckStatus fill:#e879f9,stroke:#e879f9,color:#000
     style Profit fill:#4ade80,stroke:#4ade80,color:#000
     style Loss fill:#f87171,stroke:#f87171,color:#000
-    style BreakEven fill:#facc15,stroke:#facc15,color:#000
+    style BreakEven fill:#facc15,stroke:#facc15,color:#000ing Income Expense Budgeting Flow-2026-11-29-214356.mmd…]()
+
 
 ## 4. Example Output
 
