@@ -250,7 +250,6 @@ flowchart TD
     style Loss fill:#f87171,stroke:#f87171,color:#000
     style BreakEven fill:#facc15,stroke:#facc15,color:#000
 
-
 ## 4. Example Output
 
 ```text
