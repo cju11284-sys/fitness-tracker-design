@@ -178,67 +178,78 @@ END
 ```
 
 ## 3. Flowchart
-
-```mermaid
 flowchart TD
-    A([Start]) --> B["Initialize all totals to 0"]
-    B --> C["Display Main Menu"]
-    C --> D[/Input menu choice/]
-    D --> E{"Choice between 1 and 4?"}
-    E -- No --> F["Display invalid choice"]
-    F --> D
-    E -- Yes --> G{"Menu choice?"}
+    Start([Start]) --> Init[Initialize all income and expense categories to 0]
+    Init --> MainMenu{Display Main Menu}
+    MainMenu -->|Choice 1| IncomeMenu{Select Income Category}
+    MainMenu -->|Choice 2| ExpenseMenu{Select Expense Category}
+    MainMenu -->|Choice 3| Summary[Calculate and Display Financial Summary]
+    MainMenu -->|Choice 4| Exit([End Program - Goodbye])
+    MainMenu -->|Invalid| InvalidMsg[Display Invalid Choice Message]
+    InvalidMsg --> MainMenu
+    
+    IncomeMenu -->|Design| DesignIncome[Enter Income Amount]
+    IncomeMenu -->|Coding| CodingIncome[Enter Income Amount]
+    IncomeMenu -->|User Documentation| DocIncome[Enter Income Amount]
+    DesignIncome --> ValidateIncome1{Amount >= 0?}
+    CodingIncome --> ValidateIncome2{Amount >= 0?}
+    DocIncome --> ValidateIncome3{Amount >= 0?}
+    ValidateIncome1 -->|Yes| AddDesign[Add to Design Income Total]
+    ValidateIncome1 -->|No| InvalidAmount1[Display Invalid Amount Message]
+    ValidateIncome2 -->|Yes| AddCoding[Add to Coding Income Total]
+    ValidateIncome2 -->|No| InvalidAmount2[Display Invalid Amount Message]
+    ValidateIncome3 -->|Yes| AddDoc[Add to Documentation Income Total]
+    ValidateIncome3 -->|No| InvalidAmount3[Display Invalid Amount Message]
+    AddDesign --> IncomeConfirm[Display Success Confirmation]
+    AddCoding --> IncomeConfirm
+    AddDoc --> IncomeConfirm
+    InvalidAmount1 --> IncomeMenu
+    InvalidAmount2 --> IncomeMenu
+    InvalidAmount3 --> IncomeMenu
+    IncomeConfirm --> MainMenu
+    
+    ExpenseMenu -->|Software| SoftwareExp[Enter Expense Amount]
+    ExpenseMenu -->|Equipment| EquipmentExp[Enter Expense Amount]
+    ExpenseMenu -->|Workspace| WorkspaceExp[Enter Expense Amount]
+    SoftwareExp --> ValidateExp1{Amount >= 0?}
+    EquipmentExp --> ValidateExp2{Amount >= 0?}
+    WorkspaceExp --> ValidateExp3{Amount >= 0?}
+    ValidateExp1 -->|Yes| AddSoftware[Add to Software Expense Total]
+    ValidateExp1 -->|No| InvalidExpAmount1[Display Invalid Amount Message]
+    ValidateExp2 -->|Yes| AddEquipment[Add to Equipment Expense Total]
+    ValidateExp2 -->|No| InvalidExpAmount2[Display Invalid Amount Message]
+    ValidateExp3 -->|Yes| AddWorkspace[Add to Workspace Expense Total]
+    ValidateExp3 -->|No| InvalidExpAmount3[Display Invalid Amount Message]
+    AddSoftware --> ExpenseConfirm[Display Success Confirmation]
+    AddEquipment --> ExpenseConfirm
+    AddWorkspace --> ExpenseConfirm
+    InvalidExpAmount1 --> ExpenseMenu
+    InvalidExpAmount2 --> ExpenseMenu
+    InvalidExpAmount3 --> ExpenseMenu
+    ExpenseConfirm --> MainMenu
+    
+    Summary --> CalcTotals[Calculate Total Income and Total Expenses]
+    CalcTotals --> CalcBalance[Calculate Net Balance = Total Income - Total Expenses]
+    CalcBalance --> CheckStatus{Net Balance Status}
+    CheckStatus -->|Greater than 0| Profit[Display Profit Message]
+    CheckStatus -->|Less than 0| Loss[Display Loss Message]
+    CheckStatus -->|Equal to 0| BreakEven[Display Break-Even Message]
+    Profit --> DisplaySummary[Display Financial Summary]
+    Loss --> DisplaySummary
+    BreakEven --> DisplaySummary
+    DisplaySummary --> MainMenu
+    
+    style Start fill:#a3e635,stroke:#a3e635,color:#000
+    style Exit fill:#f87171,stroke:#f87171,color:#000
+    style MainMenu fill:#38bdf8,stroke:#38bdf8,color:#000
+    style Summary fill:#a78bfa,stroke:#a78bfa,color:#000
+    style IncomeMenu fill:#2dd4bf,stroke:#2dd4bf,color:#000
+    style ExpenseMenu fill:#fb923c,stroke:#fb923c,color:#000
+    style CheckStatus fill:#e879f9,stroke:#e879f9,color:#000
+    style Profit fill:#4ade80,stroke:#4ade80,color:#000
+    style Loss fill:#f87171,stroke:#f87171,color:#000
+    style BreakEven fill:#facc15,stroke:#facc15,color:#000
 
-    G -- "1: Income" --> H["Display Income Menu"]
-    H --> I[/Input income category/]
-    I --> J{"Category 1-3?"}
-    J -- No --> K["Display invalid category"]
-    K --> I
-    J -- Yes --> L[/Input income amount/]
-    L --> M{"Amount >= 0?"}
-    M -- No --> N["Display invalid amount"]
-    N --> L
-    M -- Yes --> O{"Income category?"}
-    O -- "1: Design" --> P["Add to Design total"]
-    O -- "2: Coding" --> Q["Add to Coding total"]
-    O -- "3: Documentation" --> R["Add to Documentation total"]
-    P --> S["Display success message"]
-    Q --> S
-    R --> S
-    S --> C
-
-    G -- "2: Expense" --> T["Display Expense Menu"]
-    T --> U[/Input expense category/]
-    U --> V{"Category 1-3?"}
-    V -- No --> W["Display invalid category"]
-    W --> U
-    V -- Yes --> X[/Input expense amount/]
-    X --> Y{"Amount >= 0?"}
-    Y -- No --> Z["Display invalid amount"]
-    Z --> X
-    Y -- Yes --> AA{"Expense category?"}
-    AA -- "1: Software" --> AB["Add to Software total"]
-    AA -- "2: Equipment" --> AC["Add to Equipment total"]
-    AA -- "3: Workspace" --> AD["Add to Workspace total"]
-    AB --> AE["Display success message"]
-    AC --> AE
-    AD --> AE
-    AE --> C
-
-    G -- "3: Summary" --> AF["Calculate total income and expenses"]
-    AF --> AG["Calculate net balance"]
-    AG --> AH{"Net balance?"}
-    AH -- "Greater than 0" --> AI["Display profitable message"]
-    AH -- "Less than 0" --> AJ["Display loss message"]
-    AH -- "Equal to 0" --> AK["Display break-even message"]
-    AI --> AL["Display financial summary"]
-    AJ --> AL
-    AK --> AL
-    AL --> C
-
-    G -- "4: Exit" --> AM["Display goodbye message"]
-    AM --> AN([End])
-```
 
 ## 4. Example Output
 
