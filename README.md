@@ -68,12 +68,11 @@ START
     END WHILE
 
     DISPLAY "Goodbye!"
-
-END
+    END
 
 Log Income
 
-PROCEDURE LogIncome
+    PROCEDURE LogIncome
 
     DISPLAY "1. Design"
     DISPLAY "2. Coding"
@@ -106,11 +105,11 @@ PROCEDURE LogIncome
 
     DISPLAY "Income added successfully"
 
-END PROCEDURE
+    END PROCEDURE
 
 Log Expense
 
-PROCEDURE LogExpense
+    PROCEDURE LogExpense
 
     DISPLAY "1. Software"
     DISPLAY "2. Equipment"
@@ -143,11 +142,11 @@ PROCEDURE LogExpense
 
     DISPLAY "Expense added successfully"
 
-END PROCEDURE
+    END PROCEDURE
 
 View Summary
 
-PROCEDURE ViewSummary
+    PROCEDURE ViewSummary
 
     totalIncome = designIncome + codingIncome + documentationIncome
 
@@ -170,7 +169,7 @@ PROCEDURE ViewSummary
 
     END IF
 
-END PROCEDURE
+    END PROCEDURE
 ```
 
 ## 3. Flowchart
