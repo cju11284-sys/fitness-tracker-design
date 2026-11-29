@@ -179,7 +179,7 @@ END
 
 ## 3. Flowchart
 
-[Income Expense Budgeting Flow-2026-11-29-214453.pdf](https://github.com/user-attachments/files/35584258/Income.Expense.Budgeting.Flow-2026-11-29-214453.pdf)
+<img width="8192" height="4692" alt="Income Expense Budgeting Flow-2026-11-29-214519" src="https://github.com/user-attachments/assets/4d78f0b2-2b76-4309-bf83-947e8e863c1f" />
 
 
 ## 4. Example Output
